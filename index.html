@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Je te love</title>
+    <style>
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            flex-direction: column;
+            color: white;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .scene {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .block {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: red;
+            opacity: 0;
+            transform: translateY(250px);
+            border-radius: 5px;
+            animation: rise 2s forwards;
+            animation-fill-mode: forwards; /* garde la position finale */
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 0;
+                transform: translateY(250px);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 2s;
+            color: pink;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene"></div>
+    <div class="message" id="message">Je te love perite ❤</div>
+
+    <script>
+        // Modèle du cœur avec une grille (1 = bloc, 0 = vide)
+        const heart = [
+            "01100110",
+            "11111111",
+            "11111111",
+            "01111110",
+            "00111100",
+            "00011000"
+        ];
+
+        const scene = document.getElementById("scene");
+
+        // Générer les blocs du cœur
+        let delay = 0;
+        heart.forEach((row, y) => {
+            [...row].forEach((cell, x) => {
+                if (cell === "1") {
+                    const block = document.createElement("div");
+                    block.className = "block";
+                    block.style.left = (x * 30) + "px";
+                    block.style.top = (y * 30) + "px";
+                    block.style.animationDelay = delay + "s";
+                    scene.appendChild(block);
+                    delay += 0.1;
+                }
+            });
+        });
+
+        // Quand le cœur est fini -> figer en rose + afficher le message
+        setTimeout(() => {
+            document.querySelectorAll(".block").forEach(b => {
+                b.style.background = "pink"; // cœur figé en rose
+            });
+            document.getElementById("message").style.opacity = 1;
+        }, delay * 1000 + 2000);
+    </script>
+</body>
+</html>
